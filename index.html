@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kishore | Blue Team Cyber Security</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #6a0dad;
+            --neon-purple: #9d4edd;
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(15, 15, 35, 0.8);
+            --text-light: #e0e0ff;
+            --text-muted: #a0a0c0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a3e 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-purple), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-purple);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--neon-purple); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-purple), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px var(--neon-purple); }
+            to { text-shadow: 0 0 30px var(--neon-purple), 0 0 40px var(--neon-purple); }
+        }
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+        .hero-content .bio {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            animation: fadeInUp 1s ease 1s both;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--neon-purple), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-purple), transparent);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(106, 13, 173, 0.3);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(157, 78, 221, 0.1), transparent);
+            transition: left 0.6s;
+        }
+        .skill-card:hover::before { left: 100%; }
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 20px 40px rgba(106, 13, 173, 0.3);
+        }
+        .skill-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--neon-purple), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+        .skill-card h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--text-light); }
+        .skill-card p { color: var(--text-muted); }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid rgba(106, 13, 173, 0.3);
+        }
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--neon-purple);
+            box-shadow: 0 25px 50px rgba(106, 13, 173, 0.4);
+        }
+        .project-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-purple), var(--neon-purple));
+        }
+        .project-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .tech-tag {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .project-body {
+            padding: 2rem;
+        }
+        .project-description { margin-bottom: 1.5rem; color: var(--text-muted); }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            padding: 120px 0;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        .contact-link {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--neon-purple);
+            text-decoration: none;
+            border: 2px solid rgba(106, 13, 173, 0.5);
+            transition: all 0.4s ease;
+        }
+        .contact-link:hover {
+            background: var(--neon-purple);
+            color: var(--dark-bg);
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(157, 78, 221, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(15, 15, 35, 0.8);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(106, 13, 173, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeInUp 0.8s ease both; }
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .section-title { font-size: 2rem; }
+            .contact-links { gap: 1rem; }
+            .contact-link { width: 60px; height: 60px; font-size: 1.4rem; }
+        }
+
+        /* Scroll Behavior */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">BLUE TEAM</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Blue Team Defender</h1>
+            <p class="subtitle">Cyber Security Student</p>
+            <p class="bio">
+                Passionate about defensive security, monitoring networks, detecting threats, 
+                and building robust incident response capabilities to protect critical systems.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <div class="skill-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>SOC Operations</h3>
+                <p>Real-time threat monitoring, alert triage, and security operations center workflows</p>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3>Incident Response</h3>
+                <p>Containment, eradication, recovery, and post-incident analysis</p>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon"><i class="fas fa-search"></i></div>
+                <h3>Log Analysis</h3>
+                <p>SIEM operations, log correlation, and behavioral analytics</p>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon"><i class="fas fa-bug"></i></div>
+                <h3>Threat Detection</h3>
+                <p>Signature and anomaly-based detection, threat hunting</p>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Vulnerability Assessment</h3>
+                <p>Scanning, prioritization, and remediation tracking</p>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
+                <h3>Network Security</h3>
+                <p>Firewall management, IDS/IPS, network segmentation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" style="background: rgba(0,0,0,0.3);">
+        <h2 class="section-title">Key Projects</h2>
+        <div class="projects-grid">
+            <a href="https://github.com/yourusername/firewall" target="_blank" class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Personal Firewall</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scapy</span>
+                        <span class="tech-tag">Tkinter</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Stateful firewall with rule engine, logging, and GUI for network traffic control</p>
+                </div>
+            </a>
+            <a href="https://github.com/yourusername/siem-dashboard" target="_blank" class="project-card fade-in">
+                <div class="project-header">
+                    <h3>SIEM Dashboard</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Elasticsearch</span>
+                        <span class="tech-tag">Kibana</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Real-time log analysis and threat visualization platform</p>
+                </div>
+            </a>
+            <a href="https://github.com/yourusername/incident-playbook" target="_blank" class="project-card fade-in">
+                <div class="project-header">
+                    <h3>IR Playbook</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Markdown</span>
+                        <span class="tech-tag">Mermaid</span>
+                        <span class="tech-tag">Draw.io</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Comprehensive incident response procedures and workflows</p>
+                </div>
+            </a>
+            <a href="https://github.com/yourusername/network-monitor" target="_blank" class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Network Monitor</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Wireshark</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Suricata</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Packet analysis and intrusion detection system deployment</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 3rem; color: var(--text-muted);">
+            Open to SOC Analyst, Incident Responder, and Blue Team internships
+        </p>
+        <div class="contact-links">
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/yourusername" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://instagram.com/yourprofile" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="mailto:your.email@example.com" title="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Kishore | Blue Team Cyber Security Student | Nārnaund, Haryana</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(15, 15, 35, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(15, 15, 35, 0.95)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
